@@ -2,7 +2,7 @@
 title: Barnes–Hut N-body Simulation
 summary: A large-scale, multithreaded gravity simulation in C++ and OpenGL using the Barnes–Hut quadtree algorithm.
 stack: C++ · OpenGL
-order: 3
+order: 4
 tile: small
 repo: https://github.com/OliverHardi/barnes-hut/
 cover: /images/barneshut/web/barneshut0.jpg

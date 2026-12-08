@@ -4,4 +4,4 @@
 - group: Graphics & GPU
   items: [OpenGL, WebGL, WebGPU, CUDA]
 - group: Areas
-  items: [Computer graphics, Path tracing, Physics simulation, Procedural generation, Machine learning, FRC programming]
+  items: [Computer graphics, Path tracing, Physics simulation, Procedural generation, Machine learning, Language models, FRC programming]

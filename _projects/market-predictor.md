@@ -2,7 +2,7 @@
 title: ML Market Predictor
 summary: An LSTM model in PyTorch that predicts short-term percentage changes in stock prices from historical data and technical indicators.
 stack: Python · PyTorch
-order: 7
+order: 8
 tile: small
 repo: https://github.com/OliverHardi/market-prediction-lstm/
 ---

@@ -2,7 +2,7 @@
 title: Fractal Path Marcher
 summary: A path tracer for fractal geometry, using ray marching to render shapes defined by iterated functions.
 stack: JavaScript · WebGL
-order: 2
+order: 3
 tile: wide
 demo: https://oliverhardi.github.io/fractal-pt/
 cover: /images/fractalpt/web/fractal5.jpg

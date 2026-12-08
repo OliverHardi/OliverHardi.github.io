@@ -28,6 +28,9 @@ The site is built by GitHub Pages with Jekyll. Push to `main` and it rebuilds au
    images:
      - /images/my-project/web/shot0.jpg
      - /images/my-project/web/shot1.jpg
+   highlights:             # optional, text-only tiles: big numbers on the homepage tile (2 or 4 work best)
+     - value: 100M
+       label: parameters
    ---
 
    Longer description in Markdown: paragraphs, **bold**, lists, code blocks, links.

@@ -2,7 +2,7 @@
 title: Spectral Path Tracer
 summary: A physically based, wavelength-by-wavelength path tracer for triangle meshes, written in JavaScript and WebGL with no outside libraries.
 stack: JavaScript · WebGL
-order: 1
+order: 2
 tile: large
 demo: https://oliverhardi.github.io/webgl-pathtracer/
 cover: /images/spectralpt/web/spectral3.jpg

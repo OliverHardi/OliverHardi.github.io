@@ -102,10 +102,6 @@ IntroCanvas.register('life', function (api) {
   }
 
   return {
-    hint: {
-      mouse: "Background: Conway's Game of Life. Move your cursor to add cells.",
-      touch: "Background: Conway's Game of Life. Tap to drop a glider."
-    },
     resize: resize,
     frame: function (t) {
       if (!api.reduceMotion && t - lastTick >= TICK_MS) { lastTick = t; step(); dirty = true; }

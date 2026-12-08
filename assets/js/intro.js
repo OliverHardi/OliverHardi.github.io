@@ -7,7 +7,6 @@
 //
 //   IntroCanvas.register('name', function (api) {
 //     return {
-//       hint:   { mouse: '...', touch: '...' },   // text for the small note in the intro
 //       resize: function () {},                    // api.width / api.height changed
 //       frame:  function (timeMs) {},              // called every animation frame while visible
 //       pointermove: function (x, y) {},           // optional, canvas coordinates
@@ -93,12 +92,6 @@
 
     readColors();
     var effect = factory(api);
-
-    if (effect.hint) {
-      var m = intro.querySelector('.hint-mouse'), t = intro.querySelector('.hint-touch');
-      if (m && effect.hint.mouse) m.textContent = effect.hint.mouse;
-      if (t && effect.hint.touch) t.textContent = effect.hint.touch;
-    }
 
     function resize() {
       // The animated area runs from the top of the page to the bottom of the intro.

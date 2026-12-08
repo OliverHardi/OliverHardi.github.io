@@ -2,7 +2,7 @@
 title: 3D Boid Simulation
 summary: Flocking simulation in C++ with OpenGL + CUDA interop, using spatial hashing and a GPU radix sort for neighbour lookup.
 stack: C++ · OpenGL · CUDA
-order: 6
+order: 7
 tile: small
 ---
 

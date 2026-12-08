@@ -2,7 +2,7 @@
 title: Impulse Physics Engine
 summary: A 2D rigid-body physics engine in JavaScript using impulse-based collision response and arbitrary convex polygons.
 stack: JavaScript
-order: 5
+order: 6
 tile: wide
 demo: https://oliverhardi.github.io/js-impulse-physics/
 cover: /images/impulsephysics/web/ip0.jpg

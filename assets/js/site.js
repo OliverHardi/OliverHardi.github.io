@@ -81,3 +81,48 @@
     if (e.target === box || e.target === img) box.close();
   });
 })();
+
+// ---- reveal on scroll ------------------------------------------------------
+// Elements below the fold start hidden and slide up into place as they scroll into view.
+// Items that come into view together appear one after another. Skipped for reduced motion.
+(function () {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var ITEMS = [
+    '.section-label', '.bento > .tile', '.prose > *', '.skills > div',
+    '.contact > *', '.post-list > li', '.empty-note',
+    '.project-hero', '.next-project', '.ascii-band'
+  ].join(', ');
+  var STAGGER_MS = 70, MAX_STAGGER = 8;
+  var TRIGGER = 0.9;   // an element appears once its top passes 90% of the way down the screen
+
+  var pending = [];
+  document.querySelectorAll(ITEMS).forEach(function (el) { el.classList.add('reveal'); pending.push(el); });
+  document.querySelectorAll('.section').forEach(function (el) { el.classList.add('reveal-line'); pending.push(el); });
+  if (!pending.length) return;
+
+  function check() {
+    ticking = false;
+    var limit = window.innerHeight * TRIGGER, shown = [];
+    pending = pending.filter(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < limit && r.bottom > 0) { shown.push({ el: el, top: r.top, left: r.left }); return false; }
+      if (r.bottom <= 0) { el.classList.add('is-in'); return false; }   // already scrolled past: just show it
+      return true;
+    });
+    shown.sort(function (a, b) { return (a.top - b.top) || (a.left - b.left); });   // reading order
+    shown.forEach(function (s, i) {
+      s.el.style.transitionDelay = Math.min(i, MAX_STAGGER) * STAGGER_MS + 'ms';
+      s.el.classList.add('is-in');
+      // drop the delay afterwards so hover effects aren't slowed down
+      setTimeout(function () { s.el.style.transitionDelay = ''; }, 1400);
+    });
+    if (!pending.length) { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); }
+  }
+
+  var ticking = false;
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  check();
+})();

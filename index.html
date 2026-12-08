@@ -11,11 +11,10 @@ intro: true
   <div class="intro-text">
     <p class="intro-kicker">Graphics · Simulation · Machine learning</p>
     <h1 id="intro-title">{{ site.tagline }}</h1>
-    <p class="intro-sub">Self-taught developer building path tracers, physics engines and models from first principles.</p>
+    <p class="intro-sub">CS student at Virginia Tech, building path tracers, physics engines and language models from first principles.</p>
   </div>
   <div class="intro-foot">
     <a class="intro-next" href="#work">See the work <span aria-hidden="true">↓</span></a>
-    <p class="intro-hint" aria-hidden="true"><span class="hint-mouse"></span><span class="hint-touch"></span></p>
   </div>
 </section>
 
@@ -31,6 +30,7 @@ intro: true
       {% else %}
       <span class="tile-title">{{ p.title }}</span>
       <span class="tile-summary">{{ p.summary }}</span>
+      {% if p.highlights %}<span class="tile-stats">{% for h in p.highlights %}<span><b>{{ h.value }}</b>{{ h.label }}</span>{% endfor %}</span>{% endif %}
       <span class="tile-stack">{{ p.stack }}</span>
       {% endif %}
     </a>
@@ -50,9 +50,9 @@ intro: true
   <h2 id="about-title" class="section-label">About</h2>
   <div class="about">
     <div class="prose">
-      <p class="lead">Hi, I'm Oliver, a self-taught high school developer exploring where computer science, mathematics, physics and art meet.</p>
+      <p class="lead">Hi, I'm Oliver, a freshman studying Computer Science at Virginia Tech. I'm interested in where computer science, mathematics, physics and art meet.</p>
       <p>Most of my work so far is in <strong>computer graphics</strong> and <strong>real-time rendering</strong>: path tracing and approximations of light transport, grounded in linear algebra, calculus and statistics.</p>
-      <p>Beyond graphics, I'm exploring <strong>machine learning</strong> and its uses in quantitative finance and algorithmic trading. I like closing the gap between theory and a working implementation, whether that means rendering a photorealistic image or analysing market patterns.</p>
+      <p>Beyond graphics, I work on <strong>machine learning</strong>, most recently training a 100M-parameter language model from scratch in C++ and CUDA. I like closing the gap between theory and a working implementation, whether that means rendering a photorealistic image or writing every kernel of a transformer.</p>
       <p>I learn through long-term personal projects. I think the best way to understand a complex system is to build it from the ground up.</p>
     </div>
     <dl class="skills">

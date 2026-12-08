@@ -413,10 +413,6 @@ IntroCanvas.register('jellyfish', function (api) {
   }
 
   return {
-    hint: {
-      mouse: 'Background: procedural jellyfish in ASCII. Move your cursor to nudge them.',
-      touch: 'Background: procedural jellyfish in ASCII. Tap to nudge them.'
-    },
     resize: resize,
     frame: function (t) {
       var maskChanged = maskSeen !== api.maskVersion;
