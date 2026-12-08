@@ -1,0 +1,69 @@
+---
+layout: default
+---
+<article class="project">
+  <a class="back-link" href="{{ '/#work' | relative_url }}">← All work</a>
+  <header class="project-head">
+    <h1>{{ page.title }}</h1>
+    <p class="project-summary">{{ page.summary }}</p>
+    <div class="project-meta">
+      <span>{{ page.stack }}</span>
+      {% if page.year %}<span>{{ page.year }}</span>{% endif %}
+      {% if page.demo %}<a class="button" href="{{ page.demo }}">Live demo ↗</a>{% endif %}
+      {% if page.repo %}<a class="button" href="{{ page.repo }}">Source ↗</a>{% endif %}
+    </div>
+  </header>
+
+  {% if page.images.size > 0 %}
+  <figure class="project-hero">
+    <button class="shot" type="button" data-index="0" aria-label="Open image 1 of {{ page.images.size }}">
+      <img src="{{ page.images[0] | relative_url }}" alt="{{ page.title }}, image 1">
+    </button>
+  </figure>
+  {% endif %}
+
+  <div class="project-body prose">
+    {{ content }}
+  </div>
+
+  {% if page.images.size > 1 %}
+  <section class="shots" aria-label="Gallery">
+    <h2 class="section-label">Gallery <span>{{ page.images.size }} images</span></h2>
+    {% assign gallery_count = page.images.size | minus: 1 %}
+    {% comment %} Repeating 8-image pattern that tiles a 4-column grid with no gaps:
+       large, small, small, wide | wide, large, small, small {% endcomment %}
+    {% assign pattern = "large,small,small,wide,wide,large,small,small" | split: "," %}
+    <div class="bento shot-grid{% if gallery_count < 4 %} shot-grid--few{% endif %}">
+      {% for img in page.images offset: 1 %}
+      {% assign m = forloop.index0 | modulo: 8 %}
+      <button class="tile shot tile--{% if gallery_count < 4 %}small{% else %}{{ pattern[m] }}{% endif %}" type="button" data-index="{{ forloop.index }}" aria-label="Open image {{ forloop.index | plus: 1 }} of {{ page.images.size }}">
+        <img src="{{ img | relative_url }}" alt="{{ page.title }}, image {{ forloop.index | plus: 1 }}" loading="lazy">
+      </button>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% assign projects = site.projects | sort: 'order' %}
+  {% for p in projects %}{% if p.url == page.url %}
+    {% assign next_index = forloop.index %}{% if next_index >= projects.size %}{% assign next_index = 0 %}{% endif %}
+    {% assign next = projects[next_index] %}
+  {% endif %}{% endfor %}
+  {% if next and next.url != page.url %}
+  <a class="next-project" href="{{ next.url | relative_url }}"><span>Next project</span>{{ next.title }} →</a>
+  {% endif %}
+</article>
+
+{% if page.images.size > 0 %}
+<dialog class="lightbox" aria-label="Image viewer">
+  <img alt="">
+  <div class="lightbox-bar">
+    <span class="lightbox-count"></span>
+    <a class="lightbox-original" href="#">Full resolution ↗</a>
+    <button type="button" class="lightbox-prev" aria-label="Previous image">←</button>
+    <button type="button" class="lightbox-next" aria-label="Next image">→</button>
+    <button type="button" class="lightbox-close" aria-label="Close">✕</button>
+  </div>
+  <script type="application/json" class="lightbox-data">{{ page.images | jsonify }}</script>
+</dialog>
+{% endif %}

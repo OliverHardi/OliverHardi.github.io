@@ -1,0 +1,16 @@
+{% assign list = include.posts %}{% assign lim = include.limit | default: 1000 %}
+{% if list.size > 0 %}
+<ul class="post-list">
+  {% for post in list limit: lim %}
+  <li>
+    <a href="{{ post.url | relative_url }}">
+      <span class="post-title">{{ post.title }}</span>
+      <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+    </a>
+    {% if include.excerpts and post.description %}<p class="post-excerpt">{{ post.description }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty-note">No posts yet. The first write-ups are on the way.</p>
+{% endif %}

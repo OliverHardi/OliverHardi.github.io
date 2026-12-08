@@ -1,0 +1,44 @@
+title: Oliver Hardi
+tagline: I build renderers, simulations & models from scratch.
+description: Portfolio of Oliver Hardi, a self-taught developer working on computer graphics, physics simulation and machine learning.
+url: https://oliverhardi.github.io
+baseurl: ""
+lang: en
+
+# Contact links shown in the header/footer and Contact section
+github: OliverHardi
+email: oliverlauhardi@gmail.com
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+# Projects live in _projects/, one Markdown file each
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+# Blog posts live in _posts/ as YYYY-MM-DD-title.md
+permalink: /writing/:year/:title/
+
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
+
+feed:
+  path: writing/feed.xml
+
+exclude:
+  - README.md
+  - ADDING_CONTENT.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts/
+  - vendor/

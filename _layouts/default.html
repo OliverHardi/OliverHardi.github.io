@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+  {% if page.intro %}<div class="life-wrap" aria-hidden="true"><canvas class="life"></canvas></div>{% endif %}
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    {% include header.html %}
+    <main id="main">
+      {{ content }}
+    </main>
+    {% include footer.html %}
+  </div>
+  <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+  {% if page.intro %}<script src="{{ '/assets/js/life.js' | relative_url }}"></script>{% endif %}
+</body>
+</html>

@@ -1,343 +1,77 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oliver Hardi - Portfolio</title>
-    <link rel="stylesheet" href="styles.css">
-    <!-- favicon -->
-    <link rel="icon" type="image/png" href="images/favicon-32x32.png">
-</head>
-<body>
-    <canvas id="bg-canvas"></canvas>
-    <script src="shaders.js"></script>
-    <script src="bg.js" defer ></script>
-    <header id="topbar">
-        <h1 class="logo">Oliver Hardi</h1>
-        <nav class="nav">
-            <a href="#about">About</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
-    <div class="container">
+---
+layout: default
+intro: true
+---
+<!--
+  Intro: the full first screen. The Game of Life canvas sits behind it (see assets/js/life.js).
+  This is the place for any graphics that should greet visitors when the site loads.
+-->
+<section class="intro" aria-labelledby="intro-title">
+  <div class="intro-text">
+    <p class="intro-kicker">Graphics · Simulation · Machine learning</p>
+    <h1 id="intro-title">{{ site.tagline }}</h1>
+    <p class="intro-sub">Self-taught developer building path tracers, physics engines and models from first principles.</p>
+  </div>
+  <div class="intro-foot">
+    <a class="intro-next" href="#work">See the work <span aria-hidden="true">↓</span></a>
+    <p class="intro-hint" aria-hidden="true"><span class="hint-mouse">Background: Conway's Game of Life. Move your cursor to add cells.</span><span class="hint-touch">Background: Conway's Game of Life. Tap to drop a glider.</span></p>
+  </div>
+</section>
 
-        <main class="about" id="about">
-            <div class="about-me">
-                <h1 class="logo">About Me</h1>
-                <div class="bio-text">
-                    <p class="intro-paragraph">
-                        Hi, I'm <span class="highlight-name">Oliver</span> — a self-taught high school developer 
-                        focused on exploring the intersection of computer science, mathematics, 
-                        physics, and art.
-                    </p>
-                    
-                    <p class="bio-paragraph">
-                        My past work has a strong focus on <strong>computer graphics</strong> and <strong>real-time rendering</strong>, 
-                        where I use advanced techniques like path tracing and light transport approximations. 
-                        These projects were created using a basis in physics and mathematical subjects, 
-                        such as linear algebra, calculus, and statistics.
-                    </p>
-                    
-                    <p class="bio-paragraph">
-                        Beyond graphics, I'm actively exploring <strong>machine learning</strong> and its 
-                        applications in quantitative finance and algorithmic trading. I enjoy bridging 
-                        the gap between theoretical concepts and practical implementations, whether 
-                        that's rendering photorealistic images or analyzing market patterns.
-                    </p>
-                    
-                    <p class="closing-paragraph">
-                        I try to build experience through long-term personal projects. I believe the best way to understand complex systems is 
-                        to build them from the ground up.
-                    </p>
-                </div>
-                <h2 class="subheading">Skills</h2>
-                <div class="skills">
-                    <div class="skill">Computer Graphics</div>
-                    <div class="skill">Machine Learning</div>
-                    <div class="skill">Physics Simulations</div>
-                    <div class="skill">Procedural Generation</div>
-                    <div class="skill">OpenGL/WebGL/WebGPU</div>
-                    <div class="skill">FRC Programming</div>
+<section id="work" class="section" aria-labelledby="work-title">
+  <h2 id="work-title" class="section-label">Work <span>{{ site.projects.size }} projects</span></h2>
+  <div class="bento">
+    {% assign projects = site.projects | sort: 'order' %}
+    {% for p in projects %}
+    <a class="tile tile--{{ p.tile | default: 'small' }}{% unless p.cover %} tile--text{% endunless %}" href="{{ p.url | relative_url }}">
+      {% if p.cover %}
+      <img src="{{ p.cover | relative_url }}" alt="" loading="{% if forloop.index <= 2 %}eager{% else %}lazy{% endif %}">
+      <span class="tile-label">{{ p.title }} <span class="tile-stack">{{ p.stack }}</span></span>
+      {% else %}
+      <span class="tile-title">{{ p.title }}</span>
+      <span class="tile-summary">{{ p.summary }}</span>
+      <span class="tile-stack">{{ p.stack }}</span>
+      {% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</section>
 
-                    <div class="skill">C++</div>
-                    <div class="skill">JavaScript</div>
-                    <div class="skill">Python</div>
-                    <div class="skill">GLSL/HLSL</div>
-                    <div class="skill">Web Dev (HTML/CSS)</div>
-                    <div class="skill">Java</div>
-                </div>
-            </div>
-        </main>
-        
-        <main class="projects" id="projects">
-            <div class="project-card">
-                <div class="project-image">
-                    <div class="project-carousel">
-                        <div class="carousel-track" data-current="0" id="spectralpt">
-                            <script>
-                            const container0 = document.getElementById('spectralpt');
-                            for (let i = 0; i < 20; i++) { // 20 images
-                                const slide = document.createElement('div');
-                                slide.className = 'carousel-slide project-slide';
-                                slide.style.backgroundImage = `url('images/spectralpt/spectral${i}.png')`;
-                                container0.appendChild(slide);
-                            }
-                            </script>
-                        </div>
-                        <button class="carousel-nav carousel-prev">‹</button>
-                        <button class="carousel-nav carousel-next">›</button>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3 class="project-title">WebGL <br>Spectral Path Tracer</h3>
-                    <button class="project-btn outline" onclick="toggleDetails(this)">View Details</button>
-                    <button class="project-btn outline right" onclick="window.open('https://oliverhardi.github.io/webgl-pathtracer/', '_blank')">Visit Demo</button>
-                </div>
-                
-                <div class="project-details">
-                    <p>
-                        This is a physically based path tracer implemented in JavaScript and WebGL. It simulates light transport in a 3D simulation constructed from meshes of triangles.
-                        All features in this project rely on no outside libraries and were built entirely from scratch.
-                        
-                    </p>
-                    <ul class="feature-list">
-                        <li>Spectral wavelength based rendering</li>
-                        <li>A custom BVH (bounding volume hierarchy) implementation</li>
-                        <li>Supports gltf separated file imports (.gltf and .bin)</li>
-                        <li>MIS using environment map importance sampling</li>
-                        <li>Automatic conversion from typically stored materials to custom spectral PBR materials</li>
-                        <li>Complex camera lens simulation, using focal length, aperture radius, etc. for depth of field</li>
-                    </ul>
-                </div>
+<section id="writing" class="section split" aria-labelledby="writing-title">
+  <h2 id="writing-title" class="section-label">Writing</h2>
+  <div>
+    {% include post-list.html posts=site.posts limit=3 %}
+    {% if site.posts.size > 0 %}<a class="more-link" href="{{ '/writing/' | relative_url }}">All writing →</a>{% endif %}
+  </div>
+</section>
 
-            </div>
-
-            <div class="project-card">
-                <div class="project-image">
-                    <div class="project-carousel">
-                        <div class="carousel-track" data-current="0" id="fractalpt">
-
-                            <script>
-                            const container1 = document.getElementById('fractalpt');
-                            for (let i = 0; i < 16; i++) { // 16 images
-                                const slide = document.createElement('div');
-                                slide.className = 'carousel-slide project-slide';
-                                slide.style.backgroundImage = `url('images/fractalpt/fractal${i}.png')`;
-                                container1.appendChild(slide);
-                            }
-                            </script>
-                        </div>
-                        <button class="carousel-nav carousel-prev">‹</button>
-                        <button class="carousel-nav carousel-next">›</button>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3 class="project-title">WebGL <br>Fractal "Path marcher"</h3>
-                    <button class="project-btn outline" onclick="toggleDetails(this)">View Details</button>
-                    <button class="project-btn outline right" onclick="window.open('https://oliverhardi.github.io/fractal-pt/', '_blank')">Visit Demo</button>
-                </div>
-
-                <div class="project-details">
-                    <p>
-                        This is another custom path tracer built in JavaScript and WebGL, but this time focused on rendering fractal geometry using
-                        ray marching. This project is able to render complex fractals defined by iterative mathematical functions.
-                    </p>
-                    <p>
-                        The camera lens simulation in this project is also more advanced, allowing for more realistic images.
-                    </p>
-                </div>
-
-
-            </div>
-
-            <div class="project-card">
-                <div class="project-image">
-                    <div class="project-carousel">
-                        <div class="carousel-track" data-current="0" id="barneshut">
-                            <div class="carousel-slide project-slide" style="background-image: url('images/barneshut/barneshut0.png')"></div>
-                            <div class="carousel-slide project-slide" style="background-image: url('images/barneshut/barneshut1.png')"></div>
-                            <div class="carousel-slide project-slide" style="background-image: url('images/barneshut/barneshut2.png')"></div>
-                        </div>
-                        <button class="carousel-nav carousel-prev">‹</button>
-                        <button class="carousel-nav carousel-next">›</button>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3 class="project-title">C++ and OpenGL <br>Barnes-hut N-body Simulation</h3>
-                    <button class="project-btn outline" onclick="toggleDetails(this)">View Details</button>
-                    <button class="project-btn outline right" onclick="window.open('https://github.com/OliverHardi/barnes-hut/', '_blank')">View Repo</button>
-                </div>
-
-                <div class="project-details">
-                    <p>
-                        This is a C++ implementation of a large-scale N-body simulation using the Barnes-hut algorithm. <br><br>
-                        The Barnes-hut algorithm is an efficient method for simulating the gravitational interactions between a large number of bodies. 
-                        It works by recursively dividing the simulation space into a hierarchical tree structure called a quadtree.
-                        <br>
-                        Separate to the Barnes-hut algorithm, I also perform a collision detection and resolution step using a spatially hashed grid to handle collisions between bodies.
-                        <br><br>
-                        In my implementation I multithreaded the force and collision calculations to greatly improve performance.
-                        <br><br>
-                        The circles are rendered using instancing in OpenGL for efficiency.
-                    </p>
-                </div>
-
-
-            </div>
-
-            <div class="project-card">
-                <div class="project-image">
-                    <div class="project-carousel">
-                        <div class="carousel-track" data-current="0">
-                            <div class="carousel-slide project-slide" style="background-image: url('images/2dpathtracer/2dpt0.png')"></div>
-                            <div class="carousel-slide project-slide" style="background-image: url('images/2dpathtracer/2dpt1.png')"></div>
-                            <div class="carousel-slide project-slide" style="background-image: url('images/2dpathtracer/2dpt2.png')"></div>
-                            <div class="carousel-slide project-slide" style="background-image: url('images/2dpathtracer/2dpt3.png')"></div>
-                            <div class="carousel-slide project-slide" style="background-image: url('images/2dpathtracer/2dpt4.png')"></div>
-                            <div class="carousel-slide project-slide" style="background-image: url('images/2dpathtracer/2dpt5.png')"></div>
-                            <div class="carousel-slide project-slide" style="background-image: url('images/2dpathtracer/2dpt6.png')"></div>
-                        </div>
-                        <button class="carousel-nav carousel-prev">‹</button>
-                        <button class="carousel-nav carousel-next">›</button>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3 class="project-title">WebGL <br> (2D) Path Tracer</h3>
-                    <button class="project-btn outline" onclick="toggleDetails(this)">View Details</button>
-                    <button class="project-btn outline right" onclick="window.open('https://oliverhardi.github.io/2d-pt/', '_blank')" >Visit Demo</button>
-                </div>
-
-                <div class="project-details">
-                    <p>
-                        This is a 2 dimensional path tracer created over the span of 3 days. It simulates light transport in a 2D environment, demonstrating
-                        how light behaves differently in lower dimensions.
-                    </p>
-                </div>
-
-
-            </div>
-
-            <div class="project-card">
-                <div class="project-image">
-                    <div class="project-carousel">
-                        <div class="carousel-track" data-current="0">
-                            <div class="carousel-slide project-slide" style="background-image: url('images/impulsephysics/ip0.png')"></div>
-                            <div class="carousel-slide project-slide" style="background-image: url('images/impulsephysics/ip1.png')"></div>
-                        </div>
-                        <button class="carousel-nav carousel-prev">‹</button>
-                        <button class="carousel-nav carousel-next">›</button>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3 class="project-title">JavaScript <br>Impulse Physics Engine</h3>
-                    <button class="project-btn outline" onclick="toggleDetails(this)">View Details</button>
-                    <button class="project-btn outline right" onclick="window.open('https://oliverhardi.github.io/js-impulse-physics/', '_blank')">Visit Demo</button>
-                </div>
-
-                <div class="project-details">
-                    <p>
-                        This is a 2D physics engine built in JavaScript using an impulse-based method for simulating rigid body dynamics.
-                        It supports various shapes, including n-sided irregular convex polygons. The engine handles collision detection in two phases:
-                    </p>
-                    <ul class="feature-list">
-                        <li>Broadphase: Utilizes Axis-Aligned Bounding Boxes (AABB) for efficient preliminary collision checks</li>
-                        <li>Narrowphase: Implements the Separating Axis Theorem (SAT) for precise collision detection between convex shapes</li>
-                </div>
-
-
-            </div>
-
-            <div class="project-card">
-                <div class="project-image">
-                    <div class="project-carousel">
-                        <div class="carousel-track" data-current="0">
-                            <div class="carousel-slide project-slide" style="background-image: url('https://placehold.co/600x400')"></div>
-                            <div class="carousel-slide project-slide" style="background-image: url('https://placehold.co/600x400')"></div>
-                        </div>
-                        <button class="carousel-nav carousel-prev">‹</button>
-                        <button class="carousel-nav carousel-next">›</button>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3 class="project-title">Python (PyTorch) <br>ML Market Predictor</h3>
-                    <button class="project-btn outline" onclick="toggleDetails(this)">View Details</button>
-                    <button class="project-btn outline right" onclick="window.open('https://github.com/OliverHardi/market-prediction-lstm/', '_blank')">Visit Repo</button>
-                </div>
-
-                <div class="project-details">
-                    <p>
-                        This is a machine learning model built in Python using PyTorch to predict stock market movements based on historical data. 
-                        The model utilizes short-term indicators to make fast trades.
-                    </p>
-                    <ul class="feature-list">
-                        <li>The model uses LSTM (Long Short-Term Memory) architecture</li>
-                        <li>Uses historical stock data and technical indicators as input features</li>
-                        <li>Predicts percentage change over a future interval</li>
-                </div>
-
-
-            </div>
-
-            <div class="project-card">
-                <div class="project-image">
-                    <div class="project-carousel">
-                        <div class="carousel-track" data-current="0">
-                            <div class="carousel-slide project-slide" style="background-image: url('https://placehold.co/600x400')"></div>
-                            <div class="carousel-slide project-slide" style="background-image: url('https://placehold.co/600x400')"></div>
-                        </div>
-                        <button class="carousel-nav carousel-prev">‹</button>
-                        <button class="carousel-nav carousel-next">›</button>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3 class="project-title">OpenGL + CUDA <br>3D Boid Simulation</h3>
-                    <button class="project-btn outline" onclick="toggleDetails(this)">View Details</button>
-                    <button class="project-btn outline right"><s>Visit Repo</s></button>
-                </div>
-
-                <div class="project-details">
-                    <p>
-                        This is a 3D boid simulation implemented in C++ using OpenGL + CUDA interop. The boid algorithm simulates flocking behavior in birds through three main rules:
-                        separation, alignment, and cohesion. The simulation utilizes a spatial hashing algorithm to optimize the neighbor lookup to O(n).
-                    </p>
-                    <p>
-                        OpenGL compute shaders and used to handle building the hashes, which are sorted with a CUDA kernel using a radix sort.
-                    </p>
-                </div>
-
-
-            </div>
-
-        </main>
-
-
+<section id="about" class="section split" aria-labelledby="about-title">
+  <h2 id="about-title" class="section-label">About</h2>
+  <div class="about">
+    <div class="prose">
+      <p class="lead">Hi, I'm Oliver, a self-taught high school developer exploring where computer science, mathematics, physics and art meet.</p>
+      <p>Most of my work so far is in <strong>computer graphics</strong> and <strong>real-time rendering</strong>: path tracing and approximations of light transport, grounded in linear algebra, calculus and statistics.</p>
+      <p>Beyond graphics, I'm exploring <strong>machine learning</strong> and its uses in quantitative finance and algorithmic trading. I like closing the gap between theory and a working implementation, whether that means rendering a photorealistic image or analysing market patterns.</p>
+      <p>I learn through long-term personal projects. I think the best way to understand a complex system is to build it from the ground up.</p>
     </div>
+    <dl class="skills">
+      {% for g in site.data.skills %}
+      <div>
+        <dt>{{ g.group }}</dt>
+        <dd>{% for s in g.items %}<span>{{ s }}</span>{% endfor %}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
 
-    <main class="contact" id="contact">
-        <div class="contact-me">
-            <h1 class="logo">Contact Me</h1>
-            <p class="text">Feel free to reach out through any of these links or check out my other stuff!</p>
-            <div class="contact-info">
-                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="icon" viewBox="0 0 16 16"
-                onclick="window.open('https://github.com/oliverhardi', '_blank')">
-                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
-                </svg>
-                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="icon" viewBox="0 0 16 16"
-                onclick="window.open('mailto:oliverlauhardi@gmail.com', '_blank')">
-                    <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/>
-                </svg>
-            </div>
-    </main>
-
-    <div class="img-modal" id="imgModal">
-        <span class="close-btn" id="closeBtn">&times;</span>
-        <img id="modalImg">
+<section id="contact" class="section split" aria-labelledby="contact-title">
+  <h2 id="contact-title" class="section-label">Contact</h2>
+  <div class="contact">
+    <p>Feel free to reach out, or have a look at the rest of my code.</p>
+    <div class="contact-links">
+      <a class="button" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a class="button" href="https://github.com/{{ site.github }}">github.com/{{ site.github }} ↗</a>
     </div>
-
-    <div class="custom-cursor"></div>
-
-    <script src="carousel.js"></script>
-    
-</body>
-</html>
+  </div>
+</section>

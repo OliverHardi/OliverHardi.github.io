@@ -1,0 +1,7 @@
+# Skills shown in the About section. Add, remove or regroup freely.
+- group: Languages
+  items: [C++, JavaScript, Python, GLSL / HLSL, Java, HTML / CSS]
+- group: Graphics & GPU
+  items: [OpenGL, WebGL, WebGPU, CUDA]
+- group: Areas
+  items: [Computer graphics, Path tracing, Physics simulation, Procedural generation, Machine learning, FRC programming]
