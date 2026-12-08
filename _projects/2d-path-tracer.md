@@ -2,7 +2,7 @@
 title: 2D Path Tracer
 summary: A path tracer for a two-dimensional world, built in three days, showing how light behaves in lower dimensions.
 stack: JavaScript · WebGL
-order: 5
+order: 7
 tile: small
 demo: https://oliverhardi.github.io/2d-pt/
 cover: /images/2dpathtracer/web/2dpt0.jpg

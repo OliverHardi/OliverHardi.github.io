@@ -28,6 +28,7 @@ intro: true
       <img src="{{ p.cover | relative_url }}" alt="" loading="{% if forloop.index <= 2 %}eager{% else %}lazy{% endif %}">
       <span class="tile-label">{{ p.title }} <span class="tile-stack">{{ p.stack }}</span></span>
       {% else %}
+      {% if p.status %}<span class="tile-status">{{ p.status }}</span>{% endif %}
       <span class="tile-title">{{ p.title }}</span>
       <span class="tile-summary">{{ p.summary }}</span>
       {% if p.highlights %}<span class="tile-stats">{% for h in p.highlights %}<span><b>{{ h.value }}</b>{{ h.label }}</span>{% endfor %}</span>{% endif %}

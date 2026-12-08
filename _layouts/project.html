@@ -8,6 +8,7 @@ layout: default
     <p class="project-summary">{{ page.summary }}</p>
     <div class="project-meta">
       <span>{{ page.stack }}</span>
+      {% if page.status %}<span class="tile-status">{{ page.status }}</span>{% endif %}
       {% if page.year %}<span>{{ page.year }}</span>{% endif %}
       {% if page.demo %}<a class="button" href="{{ page.demo }}">Live demo ↗</a>{% endif %}
       {% if page.repo %}<a class="button" href="{{ page.repo }}">Source ↗</a>{% endif %}

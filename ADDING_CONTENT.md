@@ -28,6 +28,7 @@ The site is built by GitHub Pages with Jekyll. Push to `main` and it rebuilds au
    images:
      - /images/my-project/web/shot0.jpg
      - /images/my-project/web/shot1.jpg
+   status: In progress      # optional: an accent label with a pulsing dot, on the tile and the page
    highlights:             # optional, text-only tiles: big numbers on the homepage tile (2 or 4 work best)
      - value: 100M
        label: parameters
