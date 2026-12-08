@@ -4,7 +4,7 @@
 {% include head.html %}
 </head>
 <body>
-  {% if page.intro %}<div class="life-wrap" aria-hidden="true"><canvas class="life"></canvas></div>{% endif %}
+  {% if page.intro %}<div class="intro-canvas-wrap" aria-hidden="true" data-effect="{{ page.intro_effect | default: site.intro_effect | default: 'life' }}"><canvas></canvas></div>{% endif %}
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="page">
     {% include header.html %}
@@ -14,6 +14,10 @@
     {% include footer.html %}
   </div>
   <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
-  {% if page.intro %}<script src="{{ '/assets/js/life.js' | relative_url }}"></script>{% endif %}
+  {% if page.intro %}
+  <script src="{{ '/assets/js/intro.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/life.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/jellyfish.js' | relative_url }}"></script>
+  {% endif %}
 </body>
 </html>

@@ -59,6 +59,16 @@ Files dated in the future are not published until that date.
 - Bio: the About section in `index.html`
 - Name, tagline, GitHub username, email: `_config.yml`
 
+## Change the intro animation
+
+The animation behind the first screen of the homepage is set by `intro_effect` in `_config.yml`:
+
+- `jellyfish`: procedural jellyfish drawn as ASCII characters (`assets/js/jellyfish.js`)
+- `life`: Conway's Game of Life (`assets/js/life.js`)
+
+To compare them without editing anything, add `?intro=life` or `?intro=jellyfish` to the homepage URL.
+New animations can be added as their own file; `assets/js/intro.js` explains the format at the top.
+
 ## Preview locally (optional)
 
 Needs a Homebrew Ruby, not the one built into macOS (`brew install ruby`). Put it first on your PATH by adding this line to `~/.zshrc`, then open a new terminal:

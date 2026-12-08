@@ -3,7 +3,8 @@ layout: default
 intro: true
 ---
 <!--
-  Intro: the full first screen. The Game of Life canvas sits behind it (see assets/js/life.js).
+  Intro: the full first screen. An animation sits behind it: pick it with intro_effect in _config.yml
+  (assets/js/intro.js runs it; life.js and jellyfish.js are the animations).
   This is the place for any graphics that should greet visitors when the site loads.
 -->
 <section class="intro" aria-labelledby="intro-title">
@@ -14,7 +15,7 @@ intro: true
   </div>
   <div class="intro-foot">
     <a class="intro-next" href="#work">See the work <span aria-hidden="true">↓</span></a>
-    <p class="intro-hint" aria-hidden="true"><span class="hint-mouse">Background: Conway's Game of Life. Move your cursor to add cells.</span><span class="hint-touch">Background: Conway's Game of Life. Tap to drop a glider.</span></p>
+    <p class="intro-hint" aria-hidden="true"><span class="hint-mouse"></span><span class="hint-touch"></span></p>
   </div>
 </section>
 

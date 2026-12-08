@@ -5,6 +5,10 @@ url: https://oliverhardi.github.io
 baseurl: ""
 lang: en
 
+# Animation behind the homepage intro: life (Conway's Game of Life) or jellyfish (ASCII jellyfish).
+# Add ?intro=life or ?intro=jellyfish to the URL to preview either one.
+intro_effect: jellyfish
+
 # Contact links shown in the header/footer and Contact section
 github: OliverHardi
 email: oliverlauhardi@gmail.com
